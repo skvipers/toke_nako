@@ -17,8 +17,35 @@ const io = socketIo(server, {
 
 const PORT = process.env.PORT || 3000;
 
+// Set proper MIME types
+const expressStatic = express.static(__dirname, {
+    setHeaders: (res, filePath) => {
+        const ext = path.extname(filePath).toLowerCase();
+        const mimeTypes = {
+            '.html': 'text/html',
+            '.css': 'text/css',
+            '.js': 'application/javascript',
+            '.json': 'application/json',
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.gif': 'image/gif',
+            '.svg': 'image/svg+xml',
+            '.ico': 'image/x-icon'
+        };
+        if (mimeTypes[ext]) {
+            res.setHeader('Content-Type', mimeTypes[ext]);
+        }
+    }
+});
+
 // Serve static files
-app.use(express.static(__dirname));
+app.use(expressStatic);
+
+// Fallback to index.html for root path
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // Game rooms storage
 const rooms = new Map(); // roomId -> { players: [], gameState: {}, host: socketId }
