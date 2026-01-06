@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokeNako</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>TokeNako</h1>
+        
+        <div class="game-controls">
+            <div class="player-info">
+                <div class="current-player">
+                    <span>Текущий игрок: </span>
+                    <span id="currentPlayer">Белый</span>
+                </div>
+            </div>
+            
+            <div class="bot-control">
+                <label>
+                    <input type="checkbox" id="botEnabled">
+                    <span>Играть с ботом</span>
+                </label>
+                <select id="botDifficulty" disabled>
+                    <option value="easy">Легкий</option>
+                    <option value="medium" selected>Средний</option>
+                    <option value="hard">Сложный</option>
+                </select>
+                <label class="learning-label" style="margin-left: 10px;">
+                    <input type="checkbox" id="learningEnabled">
+                    <span>Обучение</span>
+                </label>
+            </div>
+            
+            <button id="newGameBtn">Новая игра</button>
+            <button id="rateLastMoveBtn" style="margin-left: 10px;" disabled>Оценить последний ход бота</button>
+            <button id="clearLearningBtn" style="margin-left: 10px;">Очистить обучение</button>
+            <button id="exportLearningBtn" style="margin-left: 10px;">Экспорт обучения</button>
+            <input type="file" id="importLearningFile" accept=".json" style="display: none;">
+            <button id="importLearningBtn" style="margin-left: 10px;">Импорт обучения</button>
+            <button id="mainMenuBtn" style="margin-left: 10px;">Главное меню</button>
+        </div>
+        
+        <div class="board-container">
+            <div class="chessboard-wrapper">
+                <div id="chessboard" class="chessboard"></div>
+            </div>
+            <div id="gameOverlay" class="game-overlay hidden">
+                <div class="game-result">
+                    <h2 id="resultTitle">Победа!</h2>
+                    <p id="resultMessage">Белый игрок выиграл!</p>
+                    <div id="rematchButtons" style="display: none; margin-top: 20px;">
+                        <button id="rematchYesBtn" style="margin: 5px; padding: 10px 20px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer;">Да, сыграть ещё</button>
+                        <button id="rematchNoBtn" style="margin: 5px; padding: 10px 20px; background: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">Нет</button>
+                    </div>
+                    <button id="closeOverlayBtn">Продолжить</button>
+                </div>
+            </div>
+            <div id="ratingOverlay" class="game-overlay hidden">
+                <div class="game-result">
+                    <h2>Оцените ход бота</h2>
+                    <p id="ratingMessage">Бот сделал ход. Как вы его оцениваете?</p>
+                    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                        <button id="goodMoveBtn" class="rating-btn good">👍 Хороший</button>
+                        <button id="badMoveBtn" class="rating-btn bad">👎 Плохой</button>
+                        <button id="skipRatingBtn" class="rating-btn skip">⏭ Пропустить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-info">
+            <div class="white-pieces">
+                <h3>Белые фишки на финише: <span id="whiteFinished">0</span>/6</h3>
+            </div>
+            <div class="black-pieces">
+                <h3>Черные фишки на финише: <span id="blackFinished">0</span>/6</h3>
+            </div>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokeNako - Правила игры</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .rules-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .rules-title {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #667eea;
+            text-align: center;
+        }
+
+        .rules-section {
+            margin-bottom: 30px;
+        }
+
+        .rules-section h2 {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .rules-section h3 {
+            font-size: 1.4em;
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .rules-section p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .rules-section ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .rules-section li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .piece-example {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 5px;
+            vertical-align: middle;
+            border: 2px solid;
+        }
+
+        .piece-main-white {
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            border-color: #4a90e2;
+        }
+
+        .piece-main-black {
+            background: linear-gradient(135deg, #333 0%, #000 100%);
+            border-color: #e74c3c;
+        }
+
+        .piece-blocker-white {
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            border-color: #4a90e2;
+            border-style: dashed;
+        }
+
+        .piece-blocker-black {
+            background: linear-gradient(135deg, #333 0%, #000 100%);
+            border-color: #e74c3c;
+            border-style: dashed;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 40px auto 0;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .rules-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .rules-title {
+                font-size: 2em;
+            }
+
+            .rules-section h2 {
+                font-size: 1.5em;
+            }
+
+            .rules-section h3 {
+                font-size: 1.2em;
+            }
+
+            .rules-section p,
+            .rules-section li {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rules-container">
+        <h1 class="rules-title">📖 Правила игры TokeNako</h1>
+
+        <div class="rules-section">
+            <h2>Цель игры</h2>
+            <p>
+                Цель игры - первым довести все свои основные фишки на противоположную сторону доски.
+                Белые фишки должны достичь верхнего ряда (ряд 8), а черные фишки - нижнего ряда (ряд 1).
+            </p>
+        </div>
+
+        <div class="rules-section">
+            <h2>Начальная расстановка</h2>
+            <p>
+                Игра проходит на доске 8×8 клеток. В начале игры:
+            </p>
+            <ul>
+                <li>
+                    <strong>Белые основные фишки</strong> <span class="piece-example piece-main-white"></span> 
+                    расположены в нижнем ряду (ряд 1), в колонках b-g (пропуская углы)
+                </li>
+                <li>
+                    <strong>Черные блокеры</strong> <span class="piece-example piece-blocker-black"></span> 
+                    расположены во втором ряду снизу (ряд 2), в колонках b-g
+                </li>
+                <li>
+                    <strong>Черные основные фишки</strong> <span class="piece-example piece-main-black"></span> 
+                    расположены в верхнем ряду (ряд 8), в колонках b-g
+                </li>
+                <li>
+                    <strong>Белые блокеры</strong> <span class="piece-example piece-blocker-white"></span> 
+                    расположены во втором ряду сверху (ряд 7), в колонках b-g
+                </li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>Типы фишек</h2>
+            
+            <h3>Основные фишки</h3>
+            <p>
+                Основные фишки <span class="piece-example piece-main-white"></span> 
+                <span class="piece-example piece-main-black"></span> - это ваши главные фишки.
+            </p>
+            <ul>
+                <li>Ходят только по <strong>горизонтали</strong> или <strong>вертикали</strong></li>
+                <li>Могут двигаться на любое количество клеток, если путь свободен</li>
+                <li>Не могут перепрыгивать через другие фишки</li>
+                <li>Не могут занимать клетку, на которой уже стоит фишка</li>
+            </ul>
+
+            <h3>Блокеры</h3>
+            <p>
+                Блокеры <span class="piece-example piece-blocker-white"></span> 
+                <span class="piece-example piece-blocker-black"></span> - это фишки противоположного цвета.
+            </p>
+            <ul>
+                <li>Ходят только по <strong>диагонали</strong></li>
+                <li>Могут двигаться на любое количество клеток по диагонали, если путь свободен</li>
+                <li>Не могут перепрыгивать через другие фишки</li>
+                <li>Не могут занимать клетку, на которой уже стоит фишка</li>
+                <li>Белые блокеры принадлежат черному игроку, черные блокеры - белому игроку</li>
+                <li><strong>Важно:</strong> После каждого хода блокер <strong>меняет цвет на противоположный</strong>. 
+                    Это означает, что право хода блокером переходит к другому игроку после каждого перемещения.</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>Ход игры</h2>
+            <ul>
+                <li>Игру начинает белый игрок</li>
+                <li>Игроки ходят по очереди</li>
+                <li>За один ход можно переместить только одну фишку</li>
+                <li>Можно ходить как основными фишками, так и блокерами</li>
+                <li>Блокеры можно использовать для блокировки пути противника</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>Победа</h2>
+            <p>
+                Игрок побеждает, когда все его <strong>основные фишки</strong> достигли противоположной стороны доски:
+            </p>
+            <ul>
+                <li><strong>Белый игрок</strong> побеждает, когда все белые основные фишки находятся в верхнем ряду (ряд 8)</li>
+                <li><strong>Черный игрок</strong> побеждает, когда все черные основные фишки находятся в нижнем ряду (ряд 1)</li>
+            </ul>
+            <p>
+                <strong>Важно:</strong> Блокеры не учитываются при определении победы. Только основные фишки!
+            </p>
+        </div>
+
+        <div class="rules-section">
+            <h2>Стратегия</h2>
+            <ul>
+                <li>Используйте блокеры для создания препятствий на пути противника</li>
+                <li>Помните, что после вашего хода блокером он меняет цвет, и противник сможет им ходить</li>
+                <li>Планируйте ходы заранее, чтобы не блокировать свои собственные фишки</li>
+                <li>Старайтесь контролировать центр доски</li>
+                <li>Не забывайте, что блокеры могут двигаться только по диагонали</li>
+                <li>Используйте смену цвета блокеров в свою пользу - перемещайте их так, чтобы противник не мог ими эффективно воспользоваться</li>
+            </ul>
+        </div>
+
+        <button class="back-btn" id="backToMenuBtn">← Вернуться в главное меню</button>
+    </div>
+
+    <script>
+        document.getElementById('backToMenuBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokeNako - Лобби</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lobby-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .lobby-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .lobby-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #5568d3;
+        }
+
+        .tab-btn.active {
+            background: #4caf50;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .room-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .room-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f5f5f5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .room-item:hover {
+            background: #e0e0e0;
+            transform: translateX(5px);
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-name {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .room-players {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .join-btn {
+            padding: 10px 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .join-btn:hover {
+            background: #45a049;
+        }
+
+        .create-room-form, .join-room-form {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .status-message {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .waiting-room {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .player-list {
+            margin: 20px 0;
+        }
+
+        .player-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        .start-btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #45a049;
+        }
+
+        .start-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="lobby-container">
+        <div class="lobby-header">
+            <h1>TokeNako</h1>
+            <p>Многопользовательская игра</p>
+        </div>
+
+        <div class="lobby-tabs">
+            <button class="tab-btn active" data-tab="create">Создать комнату</button>
+            <button class="tab-btn" data-tab="join">Присоединиться</button>
+        </div>
+
+        <!-- Create Room Tab -->
+        <div id="createTab" class="tab-content active">
+            <div class="create-room-form">
+                <div class="form-group">
+                    <label for="createPlayerName">Ваше имя:</label>
+                    <input type="text" id="createPlayerName" placeholder="Введите ваше имя" value="Player 1">
+                </div>
+                <button class="btn-primary" id="createRoomBtn">Создать комнату</button>
+            </div>
+
+            <div id="waitingRoom" class="waiting-room" style="display: none;">
+                <h2>Ожидание игрока...</h2>
+                <p>Код комнаты: <strong id="roomCode"></strong></p>
+                <div class="player-list">
+                    <h3>Игроки:</h3>
+                    <div id="playerList"></div>
+                </div>
+                <button class="start-btn" id="startGameBtn" disabled>Начать игру</button>
+            </div>
+        </div>
+
+        <!-- Join Room Tab -->
+        <div id="joinTab" class="tab-content">
+            <div class="join-room-form">
+                <div class="form-group">
+                    <label for="joinPlayerName">Ваше имя:</label>
+                    <input type="text" id="joinPlayerName" placeholder="Введите ваше имя" value="Player 2">
+                </div>
+                <div class="form-group">
+                    <label for="roomCodeInput">Код комнаты:</label>
+                    <input type="text" id="roomCodeInput" placeholder="Введите код комнаты" maxlength="6" style="text-transform: uppercase;">
+                </div>
+                <button class="btn-primary" id="joinRoomBtn">Присоединиться</button>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3>Доступные комнаты:</h3>
+                <button class="btn-primary" id="refreshRoomsBtn" style="margin-bottom: 10px;">Обновить список</button>
+                <div id="roomList" class="room-list"></div>
+            </div>
+        </div>
+
+        <div id="statusMessage"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="lobby.js"></script>
+</body>
+</html>
+

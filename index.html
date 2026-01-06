@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokeNako - Главное меню</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .menu-container {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .menu-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .menu-subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .menu-btn {
+            padding: 20px 40px;
+            font-size: 1.3em;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .menu-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .menu-container {
+                margin: 50px 20px;
+                padding: 30px 20px;
+            }
+
+            .menu-title {
+                font-size: 2em;
+            }
+
+            .menu-subtitle {
+                font-size: 1em;
+            }
+
+            .menu-btn {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <h1 class="menu-title">TokeNako</h1>
+        <p class="menu-subtitle">Выберите режим игры</p>
+        <div class="menu-buttons">
+            <button class="menu-btn" id="localGameBtn">🎮 Локальная игра</button>
+            <button class="menu-btn" id="multiplayerBtn">🌐 Мультиплеер</button>
+            <button class="menu-btn" id="rulesBtn">📖 Правила</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('localGameBtn').addEventListener('click', () => {
+            window.location.href = 'game.html';
+        });
+
+        document.getElementById('multiplayerBtn').addEventListener('click', () => {
+            window.location.href = 'lobby.html';
+        });
+
+        document.getElementById('rulesBtn').addEventListener('click', () => {
+            window.location.href = 'rules.html';
+        });
+    </script>
+</body>
+</html>
